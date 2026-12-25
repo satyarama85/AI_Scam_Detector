@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | SecureScan</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .record {
+            padding: 15px;
+            margin: 15px 0;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .high { color: #dc2626; }
+        .medium { color: #d97706; }
+        .low { color: #16a34a; }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin: 15px 0;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>SecureScan - Scan History</h1>
+
+    <a href="/download-report" class="download-btn">
+        Download Scan Report
+    </a>
+
+    {% if history %}
+        {% for item in history|reverse %}
+        <div class="record">
+            <p><strong>Message:</strong> {{ item.message }}</p>
+
+            <p>
+                <strong>Risk:</strong>
+                <span class="{% if item.risk == 'HIGH RISK' %}high{% elif item.risk == 'MEDIUM RISK' %}medium{% else %}low{% endif %}">
+                    {{ item.risk }}
+                </span>
+            </p>
+
+            <p><strong>Indicators:</strong> {{ item.score }}</p>
+            <p><strong>Percentage:</strong> {{ item.percentage }}%</p>
+            <p><strong>Date:</strong> {{ item.date }}</p>
+        </div>
+        {% endfor %}
+
+        <form action="/clear-history" method="POST"
+              onsubmit="return confirm('Are you sure you want to delete all scan history?');">
+            <button type="submit" class="delete-btn">
+                Delete History
+            </button>
+        </form>
+
+    {% else %}
+        <p>No scan history available.</p>
+    {% endif %}
+
+    <a href="/">← Back to SecureScan</a>
+
+</div>
+</body>
+</html>
